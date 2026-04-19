@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilates Digital | Análise de Viabilidade para Investidor</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --cream: #F7F3EE;
+    --warm-white: #FDFAF7;
+    --sage: #7A9E7E;
+    --sage-dark: #4F7156;
+    --terracotta: #C4704F;
+    --terracotta-light: #E8956F;
+    --charcoal: #2C2C2C;
+    --mid: #5A5A5A;
+    --light: #9A9A9A;
+    --divider: #E0D8CF;
+    --gold: #C9A84C;
+    --positive: #4F7156;
+    --negative: #C4704F;
+    --neutral: #C9A84C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(247, 243, 238, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--divider);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-brand span { color: var(--sage-dark); }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--mid);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--sage-dark); }
+
+  /* SECTIONS */
+  section {
+    min-height: 100vh;
+    padding: 100px 5vw 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  section.compact {
+    min-height: auto;
+    padding: 80px 5vw;
+  }
+
+  /* HERO */
+  #hero {
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 120px 8vw 80px;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    right: -2vw;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(8rem, 18vw, 22rem);
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -0.04em;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    border: 1px solid var(--sage);
+    padding: 0.35rem 0.9rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    color: var(--warm-white);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--terracotta-light);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    font-weight: 300;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-meta-item span {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+  }
+
+  /* VERDICT BANNER */
+  .verdict-banner {
+    background: var(--sage-dark);
+    padding: 1.5rem 8vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .verdict-banner p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+  }
+
+  .verdict-banner strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: white;
+    font-weight: 700;
+  }
+
+  .verdict-pill {
+    background: var(--terracotta);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-label::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--sage);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    color: var(--charcoal);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    font-size: 0.98rem;
+    color: var(--mid);
+    max-width: 580px;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--warm-white);
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.07);
+  }
+
+  .card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+  }
+
+  .card p {
+    font-size: 0.88rem;
+    color: var(--mid);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* STAT BLOCKS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .stat-block {
+    background: var(--warm-white);
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .stat-block .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--sage-dark);
+    letter-spacing: -0.03em;
+    display: block;
+  }
+
+  .stat-block .stat-label {
+    font-size: 0.78rem;
+    color: var(--mid);
+    font-weight: 300;
+    margin-top: 0.25rem;
+  }
+
+  .stat-block .stat-source {
+    font-size: 0.65rem;
+    color: var(--light);
+    margin-top: 0.4rem;
+    font-style: italic;
+  }
+
+  /* TABLE */
+  .table-wrap {
+    overflow-x: auto;
+    margin-bottom: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--divider);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--warm-white);
+    font-size: 0.88rem;
+  }
+
+  thead {
+    background: var(--charcoal);
+    color: white;
+  }
+
+  thead th {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  tbody td {
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--divider);
+    color: var(--charcoal);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--cream); }
+
+  /* SWOT */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .swot-cell {
+    border-radius: 12px;
+    padding: 1.75rem;
+  }
+
+  .swot-cell.s { background: rgba(79, 113, 86, 0.1); border: 1px solid rgba(79, 113, 86, 0.25); }
+  .swot-cell.w { background: rgba(196, 112, 79, 0.08); border: 1px solid rgba(196, 112, 79, 0.2); }
+  .swot-cell.o { background: rgba(201, 168, 76, 0.1); border: 1px solid rgba(201, 168, 76, 0.25); }
+  .swot-cell.t { background: rgba(90, 90, 90, 0.07); border: 1px solid rgba(90, 90, 90, 0.15); }
+
+  .swot-cell h4 {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .swot-cell.s h4 { color: var(--sage-dark); }
+  .swot-cell.w h4 { color: var(--terracotta); }
+  .swot-cell.o h4 { color: var(--gold); }
+  .swot-cell.t h4 { color: var(--mid); }
+
+  .swot-cell ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .swot-cell li {
+    font-size: 0.86rem;
+    color: var(--charcoal);
+    font-weight: 300;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .swot-cell li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    font-size: 0.75rem;
+    opacity: 0.5;
+  }
+
+  /* SCENARIOS */
+  .scenarios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .scenario-card {
+    border-radius: 14px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scenario-card.conservador {
+    background: var(--warm-white);
+    border: 1px solid var(--divider);
+  }
+
+  .scenario-card.realista {
+    background: var(--sage-dark);
+    color: white;
+  }
+
+  .scenario-card.otimista {
+    background: var(--charcoal);
+    color: white;
+  }
+
+  .scenario-card .sc-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 1.2rem;
+  }
+
+  .scenario-card .sc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .scenario-card .sc-num small {
+    font-size: 1.2rem;
+    opacity: 0.6;
+  }
+
+  .scenario-card .sc-sub {
+    font-size: 0.82rem;
+    opacity: 0.65;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .scenario-card .sc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.82rem;
+  }
+
+  .scenario-card.conservador .sc-row {
+    border-top-color: var(--divider);
+  }
+
+  .scenario-card .sc-row span:first-child {
+    opacity: 0.55;
+    font-weight: 300;
+  }
+
+  .scenario-card .sc-row span:last-child {
+    font-weight: 600;
+  }
+
+  /* DECISION BOX */
+  .decision-box {
+    background: var(--terracotta);
+    border-radius: 16px;
+    padding: 3rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .decision-box::before {
+    content: '✓';
+    position: absolute;
+    right: 2rem;
+    top: 1rem;
+    font-size: 8rem;
+    opacity: 0.08;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .decision-box .decision-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 0.75rem;
+  }
+
+  .decision-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+    max-width: 600px;
+  }
+
+  .decision-box p {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 2rem;
+  }
+
+  .decision-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .decision-step {
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+
+  .decision-step .ds-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .decision-step p {
+    font-size: 0.84rem;
+    opacity: 0.85;
+    font-weight: 400;
+    margin-bottom: 0;
+    line-height: 1.5;
+  }
+
+  /* VALIDATE BOX */
+  .validate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .validate-item {
+    background: var(--warm-white);
+    border: 1px solid var(--divider);
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .validate-item .vi-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .validate-item p {
+    font-size: 0.88rem;
+    color: var(--charcoal);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* RISK TABLE */
+  .risk-badge {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 2rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .risk-badge.alto { background: rgba(196, 112, 79, 0.15); color: var(--terracotta); }
+  .risk-badge.medio { background: rgba(201, 168, 76, 0.15); color: #8a6e1c; }
+  .risk-badge.baixo { background: rgba(79, 113, 86, 0.15); color: var(--sage-dark); }
+
+  /* OFFER EVAL */
+  .offer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .offer-item {
+    background: var(--warm-white);
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .offer-icon { font-size: 1.5rem; }
+
+  .offer-title {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--charcoal);
+  }
+
+  .offer-desc {
+    font-size: 0.82rem;
+    color: var(--mid);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .offer-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    align-self: flex-start;
+    margin-top: 0.25rem;
+  }
+
+  .offer-badge.forte { background: rgba(79, 113, 86, 0.15); color: var(--sage-dark); }
+  .offer-badge.medio { background: rgba(201, 168, 76, 0.15); color: #8a6e1c; }
+  .offer-badge.fraco { background: rgba(196, 112, 79, 0.1); color: var(--terracotta); }
+
+  /* AUDIENCE */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+  }
+
+  .audience-card {
+    background: var(--warm-white);
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.2s;
+  }
+
+  .audience-card:hover { transform: translateY(-2px); }
+
+  .audience-card .ac-icon { font-size: 1.6rem; margin-bottom: 0.75rem; display: block; }
+
+  .audience-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .audience-card p {
+    font-size: 0.82rem;
+    color: var(--mid);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* PRICING */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .plan-card {
+    border-radius: 14px;
+    padding: 1.75rem;
+    border: 1px solid var(--divider);
+    background: var(--warm-white);
+  }
+
+  .plan-card.featured {
+    background: var(--sage-dark);
+    border-color: var(--sage-dark);
+    color: white;
+  }
+
+  .plan-card .plan-name {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 0.75rem;
+  }
+
+  .plan-card .plan-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.25rem;
+  }
+
+  .plan-card .plan-period {
+    font-size: 0.78rem;
+    opacity: 0.5;
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+
+  .plan-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .plan-card li {
+    font-size: 0.82rem;
+    font-weight: 300;
+    opacity: 0.8;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .plan-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    font-size: 0.7rem;
+    opacity: 0.6;
+  }
+
+  /* FINANCIAL */
+  .financial-highlight {
+    background: var(--charcoal);
+    border-radius: 14px;
+    padding: 2.5rem;
+    color: white;
+    margin-bottom: 2rem;
+  }
+
+  .fh-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .fh-item .fh-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--terracotta-light);
+    display: block;
+  }
+
+  .fh-item .fh-label {
+    font-size: 0.75rem;
+    opacity: 0.5;
+    font-weight: 300;
+    margin-top: 0.2rem;
+  }
+
+  /* STEPS TIMELINE */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.65rem;
+    top: 0.65rem;
+    bottom: 0.65rem;
+    width: 2px;
+    background: var(--divider);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2rem;
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.85rem;
+    top: 0.4rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sage-dark);
+    border: 2px solid var(--cream);
+  }
+
+  .timeline-item .ti-phase {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 0.35rem;
+  }
+
+  .timeline-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  .timeline-item p {
+    font-size: 0.85rem;
+    color: var(--mid);
+    font-weight: 300;
+    line-height: 1.55;
+  }
+
+  /* SOURCES */
+  .sources-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .source-item {
+    font-size: 0.78rem;
+    color: var(--mid);
+    padding: 0.6rem 0.9rem;
+    background: var(--warm-white);
+    border-radius: 6px;
+    border: 1px solid var(--divider);
+    line-height: 1.4;
+    font-weight: 300;
+  }
+
+  .source-item strong {
+    color: var(--charcoal);
+    font-weight: 500;
+  }
+
+  /* CHART WRAPPER */
+  .chart-wrap {
+    background: var(--warm-white);
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .chart-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: var(--charcoal);
+  }
+
+  /* TWO-COL LAYOUT */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal);
+    padding: 3rem 8vw;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.35);
+    font-weight: 300;
+  }
+
+  footer em {
+    color: rgba(255,255,255,0.5);
+    font-style: normal;
+  }
+
+  /* UTIL */
+  .mt-2 { margin-top: 2rem; }
+  .mb-2 { margin-bottom: 2rem; }
+  .text-sage { color: var(--sage-dark); }
+  .text-terra { color: var(--terracotta); }
+  .text-gold { color: var(--gold); }
+
+  .two-tone-bg {
+    background: linear-gradient(135deg, var(--cream) 60%, rgba(122,158,126,0.12) 100%);
+  }
+
+  .dark-section {
+    background: var(--charcoal);
+    color: var(--warm-white);
+  }
+
+  .dark-section .section-title { color: var(--warm-white); }
+  .dark-section .section-desc { color: rgba(255,255,255,0.55); }
+  .dark-section .section-label { color: rgba(122,158,126,0.9); }
+  .dark-section .card { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); }
+  .dark-section .card h3 { color: white; }
+  .dark-section .card p { color: rgba(255,255,255,0.55); }
+
+  @media (max-width: 768px) {
+    nav { display: none; }
+    section { padding: 70px 5vw 60px; }
+    #hero { padding: 80px 6vw 60px; }
+    .swot-grid { grid-template-columns: 1fr; }
+    .scenarios-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-bg-text { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Pilates<span>Digital</span></div>
+  <ul class="nav-links">
+    <li><a href="#resumo">Resumo</a></li>
+    <li><a href="#mercado">Mercado</a></li>
+    <li><a href="#publico">Público</a></li>
+    <li><a href="#concorrencia">Concorrência</a></li>
+    <li><a href="#oferta">Oferta</a></li>
+    <li><a href="#financeiro">Financeiro</a></li>
+    <li><a href="#riscos">Riscos</a></li>
+    <li><a href="#decisao">Decisão</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">PILATES</div>
+  <div class="hero-tag">Análise de Viabilidade · Confidencial</div>
+  <h1 class="hero-title">Pilates Online:<br><em>O momento</em><br>é agora.</h1>
+  <p class="hero-sub">Análise completa de viabilidade para uma plataforma digital de aulas ao vivo de Pilates no Brasil — preparada para decisão de investimento.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <label>Data da análise</label>
+      <span>Abril 2026</span>
+    </div>
+    <div class="hero-meta-item">
+      <label>Mercado</label>
+      <span>Brasil · Digital · Fitness</span>
+    </div>
+    <div class="hero-meta-item">
+      <label>Veredito geral</label>
+      <span>Viável com ajustes</span>
+    </div>
+    <div class="hero-meta-item">
+      <label>Recomendação</label>
+      <span>MVP antes de escalar</span>
+    </div>
+  </div>
+</section>
+
+<!-- VERDICT BANNER -->
+<div class="verdict-banner">
+  <div>
+    <p>Recomendação estratégica</p>
+    <strong>Seguir com ajustes + validar MVP</strong>
+  </div>
+  <div class="verdict-pill">Oportunidade Real · Baixo Risco Inicial</div>
+</div>
+
+<!-- RESUMO EXECUTIVO -->
+<section id="resumo" class="two-tone-bg compact">
+  <div class="section-label">01 · Resumo Executivo</div>
+  <h2 class="section-title">O que você precisa saber<br>em 60 segundos</h2>
+  <p class="section-desc">O pilates digital no Brasil está em seu melhor momento histórico. A ideia é viável — mas a oferta genérica precisa de ajuste antes de escalar investimento.</p>
+
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-icon">📈</span>
+      <h3>Mercado em aceleração</h3>
+      <p>O pilates cresceu 277,6% em check-ins no Brasil entre 2019–2024. É a 2ª atividade mais praticada no país e o mercado fitness digital deve crescer 14% ao ano até 2030.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">💡</span>
+      <h3>Diferencial real existe</h3>
+      <p>Aulas ao vivo têm pouquíssima concorrência estruturada no digital. A maioria das plataformas oferece apenas gravações. O formato ao vivo + comunidade é genuinamente diferente.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">⚠️</span>
+      <h3>Oferta precisa de nicho</h3>
+      <p>"Pilates para todo mundo" não converte em 2026. A oferta precisa de um posicionamento específico antes de escalar. O e-book tem valor percebido baixo.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">💰</span>
+      <h3>Financeiro favorável</h3>
+      <p>Break-even em ~43 assinantes a R$ 127/mês. LTV:CAC estimado em 6:1 a 19:1. Custo de validação (MVP) abaixo de R$ 5.000. Margem pode chegar a 58–68% em escala.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎯</span>
+      <h3>Recomendação clara</h3>
+      <p>Não investir pesado sem antes validar a conversão com um grupo beta de 20–50 pessoas. O MVP custa pouco, aprende muito e reduz o risco do investimento maior.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">⏱️</span>
+      <h3>Timing favorável</h3>
+      <p>O pico de interesse em pilates ainda está no início. Entrar agora, com nicho definido e produto testado, é uma vantagem de first-mover no digital.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MERCADO -->
+<section id="mercado" class="dark-section compact">
+  <div class="section-label">02 · Mercado e Tendências</div>
+  <h2 class="section-title">O mercado está crescendo<br>e ainda é subpenetrado</h2>
+  <p class="section-desc">Dados reais de fontes brasileiras e internacionais mostram uma janela de oportunidade rara: mercado grande, crescendo e ainda com baixa digitalização.</p>
+
+  <div class="stats-row">
+    <div class="stat-block" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1);">
+      <span class="stat-num">R$12bi</span>
+      <div class="stat-label" style="color: rgba(255,255,255,0.45);">Faturamento fitness Brasil (2024)</div>
+      <div class="stat-source">Credence Research / Fitness Brasil, 2025</div>
+    </div>
+    <div class="stat-block" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1);">
+      <span class="stat-num">277,6%</span>
+      <div class="stat-label" style="color: rgba(255,255,255,0.45);">Crescimento de check-ins de pilates (2019–2024)</div>
+      <div class="stat-source">Wellhub (ex-Gympass), 2025</div>
+    </div>
+    <div class="stat-block" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1);">
+      <span class="stat-num">US$10,6bi</span>
+      <div class="stat-label" style="color: rgba(255,255,255,0.45);">Apps fitness digitais movimentados em 2024</div>
+      <div class="stat-source">Wellhub, 2025</div>
+    </div>
+    <div class="stat-block" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1);">
+      <span class="stat-num">14%/ano</span>
+      <div class="stat-label" style="color: rgba(255,255,255,0.45);">Crescimento previsto apps fitness até 2030</div>
+      <div class="stat-source">Wellhub, 2025</div>
+    </div>
+    <div class="stat-block" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1);">
+      <span class="stat-num">60mil</span>
+      <div class="stat-label" style="color: rgba(255,255,255,0.45);">Estúdios de pilates no Brasil (projeção 2025)</div>
+      <div class="stat-source">Metalife / Balanced Body, 2025</div>
+    </div>
+    <div class="stat-block" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1);">
+      <span class="stat-num">7%</span>
+      <div class="stat-label" style="color: rgba(255,255,255,0.45);">Penetração de atividade física na pop. brasileira (vs. 25% EUA)</div>
+      <div class="stat-source">Wellhub / Fitness Brasil, 2025</div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+    <div class="chart-wrap" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1);">
+      <div class="chart-title" style="color: white;">Crescimento de check-ins em pilates no Brasil</div>
+      <canvas id="pilatesGrowthChart" height="180"></canvas>
+    </div>
+    <div class="chart-wrap" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1);">
+      <div class="chart-title" style="color: white;">Penetração fitness: Brasil vs. mundo</div>
+      <canvas id="penetrationChart" height="180"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- PÚBLICO -->
+<section id="publico" class="compact">
+  <div class="section-label">03 · Público-Alvo</div>
+  <h2 class="section-title">Para quem é este produto?</h2>
+  <p class="section-desc">Pilates tem o público mais concentrado do fitness: 84,48% feminino, alta fidelidade e alta disposição de pagar por resultado.</p>
+
+  <div class="audience-grid">
+    <div class="audience-card">
+      <span class="ac-icon">🤰</span>
+      <h4>Mães com filhos pequenos</h4>
+      <p>Mobilidade reduzida, alta dor corporal pós-parto, valorizam praticidade de treinar em casa no horário da criança.</p>
+    </div>
+    <div class="audience-card">
+      <span class="ac-icon">💼</span>
+      <h4>Profissionais de escritório</h4>
+      <p>Dores posturais crônicas, pilates indicado por médicos, compra com intenção. Alta renda disponível.</p>
+    </div>
+    <div class="audience-card">
+      <span class="ac-icon">👩‍🦳</span>
+      <h4>Mulheres 40+</h4>
+      <p>Alta consciência de saúde preventiva, dispostas a pagar mais. Pilates é prescrito por fisioterapeutas.</p>
+    </div>
+    <div class="audience-card">
+      <span class="ac-icon">🏙️</span>
+      <h4>Cidades sem estúdio</h4>
+      <p>Interior do Brasil com demanda crescente e oferta presencial limitada. Acesso democratizado é diferencial.</p>
+    </div>
+    <div class="audience-card">
+      <span class="ac-icon">🩺</span>
+      <h4>Em reabilitação</h4>
+      <p>Alta intenção de compra por indicação médica. Pilates é a prática mais recomendada por fisioterapeutas no Brasil.</p>
+    </div>
+    <div class="audience-card">
+      <span class="ac-icon">🌟</span>
+      <h4>Praticantes com dor lombar</h4>
+      <p>Nicho com problema específico, dor como motivador. Busca ativa por solução — ótima conversão.</p>
+    </div>
+  </div>
+
+  <div class="mt-2" style="background: var(--warm-white); border: 1px solid var(--divider); border-radius: 12px; padding: 2rem;">
+    <h4 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 1rem;">Objeções principais a superar</h4>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
+      <div style="padding: 0.75rem 1rem; background: var(--cream); border-radius: 8px; font-size: 0.85rem; color: var(--mid); font-weight: 300;">"Será que funciona online?" → Mostrar depoimentos reais + aula trial</div>
+      <div style="padding: 0.75rem 1rem; background: var(--cream); border-radius: 8px; font-size: 0.85rem; color: var(--mid); font-weight: 300;">"Como o instrutor vai me corrigir?" → Câmera ativa ao vivo + feedback em tempo real</div>
+      <div style="padding: 0.75rem 1rem; background: var(--cream); border-radius: 8px; font-size: 0.85rem; color: var(--mid); font-weight: 300;">"Tenho espaço em casa?" → Aulas adaptadas para tapete sem aparelhos</div>
+      <div style="padding: 0.75rem 1rem; background: var(--cream); border-radius: 8px; font-size: 0.85rem; color: var(--mid); font-weight: 300;">"E o reformer?" → Comunicar claramente que usa corpo e mini-equipamentos acessíveis</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCORRÊNCIA -->
+<section id="concorrencia" class="two-tone-bg compact">
+  <div class="section-label">04 · Concorrência</div>
+  <h2 class="section-title">Onde estamos no tabuleiro?</h2>
+  <p class="section-desc">O mercado digital de pilates ainda não tem um líder claro consolidado no formato ao vivo + comunidade. Há uma lacuna real a ocupar.</p>
+
+  <div class="table-wrap mb-2">
+    <table>
+      <thead>
+        <tr>
+          <th>Concorrente</th>
+          <th>Formato</th>
+          <th>Preço</th>
+          <th>Ao Vivo?</th>
+          <th>Comunidade?</th>
+          <th>Nicho</th>
+          <th>Ameaça</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pure Pilates (app)</strong></td>
+          <td>Gravado + presencial</td>
+          <td>R$ 90–150/mês</td>
+          <td>❌</td>
+          <td>❌</td>
+          <td>Geral / Marca forte</td>
+          <td><span class="risk-badge medio">Média</span></td>
+        </tr>
+        <tr>
+          <td><strong>Clube Pilates Todo Dia</strong></td>
+          <td>Assinatura online</td>
+          <td>R$ 47–97/mês</td>
+          <td>❌</td>
+          <td>Parcial</td>
+          <td>Instrutores</td>
+          <td><span class="risk-badge medio">Média</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hotmart (instrutores)</strong></td>
+          <td>Cursos gravados</td>
+          <td>R$ 97–497 (único)</td>
+          <td>❌</td>
+          <td>❌</td>
+          <td>Vários nichos</td>
+          <td><span class="risk-badge baixo">Baixa</span></td>
+        </tr>
+        <tr>
+          <td><strong>YouTube (gratuito)</strong></td>
+          <td>Vídeos abertos</td>
+          <td>R$ 0</td>
+          <td>❌</td>
+          <td>❌</td>
+          <td>Geral</td>
+          <td><span class="risk-badge medio">Média</span></td>
+        </tr>
+        <tr>
+          <td><strong>Pilates Anytime (intl.)</strong></td>
+          <td>Assinatura gravada</td>
+          <td>US$ 22/mês</td>
+          <td>❌</td>
+          <td>❌</td>
+          <td>Geral / Internacional</td>
+          <td><span class="risk-badge baixo">Baixa</span></td>
+        </tr>
+        <tr style="background: rgba(79, 113, 86, 0.07);">
+          <td><strong>Nossa plataforma</strong></td>
+          <td>Ao vivo + gravado + comunidade</td>
+          <td>R$ 97–197/mês</td>
+          <td>✅</td>
+          <td>✅</td>
+          <td>Nicho específico (a definir)</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+    <div style="background: rgba(79, 113, 86, 0.1); border: 1px solid rgba(79, 113, 86, 0.25); border-radius: 12px; padding: 1.75rem;">
+      <h4 style="color: var(--sage-dark); font-family: 'Playfair Display', serif; margin-bottom: 1rem;">🟢 Onde teremos vantagem</h4>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem;">
+        <li style="font-size: 0.87rem; color: var(--charcoal); font-weight: 300;">Formato ao vivo cria rotina e comprometimento — nenhum concorrente faz isso bem</li>
+        <li style="font-size: 0.87rem; color: var(--charcoal); font-weight: 300;">Comunidade WhatsApp ativa é retenção barata e poderosa</li>
+        <li style="font-size: 0.87rem; color: var(--charcoal); font-weight: 300;">Nicho específico = menos concorrência direta + melhor conversão</li>
+        <li style="font-size: 0.87rem; color: var(--charcoal); font-weight: 300;">Preço competitivo vs. estúdio presencial (R$ 200–600/mês)</li>
+      </ul>
+    </div>
+    <div style="background: rgba(196, 112, 79, 0.08); border: 1px solid rgba(196, 112, 79, 0.2); border-radius: 12px; padding: 1.75rem;">
+      <h4 style="color: var(--terracotta); font-family: 'Playfair Display', serif; margin-bottom: 1rem;">🔴 Onde perderemos competitividade</h4>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem;">
+        <li style="font-size: 0.87rem; color: var(--charcoal); font-weight: 300;">Sem instrutor com audiência prévia — aquisição será mais cara</li>
+        <li style="font-size: 0.87rem; color: var(--charcoal); font-weight: 300;">Oferta genérica sem nicho não se diferencia do YouTube gratuito</li>
+        <li style="font-size: 0.87rem; color: var(--charcoal); font-weight: 300;">Sem biblioteca de gravações grande no início — comparado a concorrentes maduros</li>
+        <li style="font-size: 0.87rem; color: var(--charcoal); font-weight: 300;">Plataforma de gestão é ponto crítico de UX — se ruim, perde aluno</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section id="oferta" class="compact">
+  <div class="section-label">05 · Oferta Proposta</div>
+  <h2 class="section-title">O que está bom e<br>o que precisa mudar</h2>
+  <p class="section-desc">Avaliação honesta de cada elemento da oferta atual, com recomendações objetivas de ajuste.</p>
+
+  <div class="offer-grid mb-2">
+    <div class="offer-item">
+      <span class="offer-icon">🎥</span>
+      <div class="offer-title">Aulas ao vivo</div>
+      <div class="offer-desc">Diferencial genuíno. Poucos concorrentes no digital. Cria rotina e comprometimento. Mantenha como âncora da oferta.</div>
+      <span class="offer-badge forte">✅ Forte</span>
+    </div>
+    <div class="offer-item">
+      <span class="offer-icon">💻</span>
+      <div class="offer-title">Plataforma digital</div>
+      <div class="offer-desc">Necessária mas não é o diferencial. Deve funcionar bem — UX ruim é motivo de cancelamento. Kiwify, Hotmart ou Teachable resolvem no MVP.</div>
+      <span class="offer-badge medio">⚠️ Necessária</span>
+    </div>
+    <div class="offer-item">
+      <span class="offer-icon">🎞️</span>
+      <div class="offer-title">Cursos gravados</div>
+      <div class="offer-desc">Bom como complemento — mas não justifica o preço sozinho. Posicione como "acervo de aulas" para não faltar conteúdo fora dos horários ao vivo.</div>
+      <span class="offer-badge medio">⚠️ Suporte</span>
+    </div>
+    <div class="offer-item">
+      <span class="offer-icon">💬</span>
+      <div class="offer-title">Grupo WhatsApp</div>
+      <div class="offer-desc">Retenção poderosa se bem gerenciado. Cria identidade de comunidade e senso de pertencimento. Cuidado: sem moderação vira ruído e piora retenção.</div>
+      <span class="offer-badge forte">✅ Forte</span>
+    </div>
+    <div class="offer-item">
+      <span class="offer-icon">📘</span>
+      <div class="offer-title">E-book</div>
+      <div class="offer-desc">Percepção de valor baixíssima em 2026. Mercado saturado de e-books. Substituir por algo mais tangível: avaliação postural, plano inicial ou 1ª aula gratuita.</div>
+      <span class="offer-badge fraco">❌ Fraco</span>
+    </div>
+    <div class="offer-item">
+      <span class="offer-icon">🎯</span>
+      <div class="offer-title">Nicho (faltando)</div>
+      <div class="offer-desc">Não há definição de nicho na oferta atual. Sem nicho, a comunicação é vaga, o CAC sobe e a conversão cai. Este é o ajuste mais urgente a fazer.</div>
+      <span class="offer-badge fraco">❌ Urgente definir</span>
+    </div>
+  </div>
+
+  <div style="background: var(--charcoal); color: white; border-radius: 14px; padding: 2rem;">
+    <h4 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 1rem;">Sugestões de nicho com maior potencial</h4>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem;">
+      <div style="background: rgba(255,255,255,0.08); border-radius: 8px; padding: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.75);">🏥 <strong style="color: white;">Pilates para dor lombar</strong><br>Alta busca ativa, problema urgente, disposição de pagar</div>
+      <div style="background: rgba(255,255,255,0.08); border-radius: 8px; padding: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.75);">👶 <strong style="color: white;">Pilates pós-parto</strong><br>Público enorme, problema claro, alta fidelidade</div>
+      <div style="background: rgba(255,255,255,0.08); border-radius: 8px; padding: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.75);">👩‍💼 <strong style="color: white;">Pilates para mulheres 40+</strong><br>Alto ticket, consciência de saúde, menor churn</div>
+      <div style="background: rgba(255,255,255,0.08); border-radius: 8px; padding: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.75);">🧘 <strong style="color: white;">Pilates funcional sem aparelho</strong><br>Acessível, sem barreira de equipamento, escalável</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELO DE NEGÓCIO -->
+<section id="modelo" class="two-tone-bg compact">
+  <div class="section-label">06 · Modelo de Negócio</div>
+  <h2 class="section-title">Como monetizar<br>de forma sustentável?</h2>
+  <p class="section-desc">Modelo de assinatura recorrente com planos escalonados. Baixo risco, previsibilidade de receita e potencial de crescimento composto.</p>
+
+  <div class="pricing-grid mb-2">
+    <div class="plan-card">
+      <div class="plan-name">Trial / Entrada</div>
+      <div class="plan-price">R$0–1</div>
+      <div class="plan-period">1ª semana de acesso</div>
+      <ul>
+        <li>1 semana de aulas ao vivo</li>
+        <li>Acesso à comunidade</li>
+        <li>Sem cartão na entrada</li>
+        <li>Converte com experiência</li>
+      </ul>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-name">⭐ Recomendado · Mensal</div>
+      <div class="plan-price">R$127</div>
+      <div class="plan-period">por mês · recorrente</div>
+      <ul>
+        <li>4 aulas ao vivo por semana</li>
+        <li>Biblioteca de gravações</li>
+        <li>Comunidade WhatsApp ativa</li>
+        <li>Bônus: plano de evolução</li>
+      </ul>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">Premium · Trimestral</div>
+      <div class="plan-price">R$297</div>
+      <div class="plan-period">3 meses · fidelização</div>
+      <ul>
+        <li>Tudo do plano mensal</li>
+        <li>Desconto de ~22%</li>
+        <li>Reduz churn significativo</li>
+        <li>Comprometimento maior</li>
+      </ul>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">Upsell · Individual</div>
+      <div class="plan-price">R$100</div>
+      <div class="plan-period">sessão individual / avaliação</div>
+      <ul>
+        <li>Aula 1:1 personalizada</li>
+        <li>Avaliação postural</li>
+        <li>Plano de metas individuais</li>
+        <li>Receita extra não recorrente</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Elemento</th>
+          <th>Custo estimado (MVP)</th>
+          <th>Natureza</th>
+          <th>Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Instrutora (sócia ou CLT)</td>
+          <td>R$ 2.000–5.000/mês</td>
+          <td>Fixo</td>
+          <td>Pode ser sócia reduzindo custo inicial</td>
+        </tr>
+        <tr>
+          <td>Plataforma de membros (Kiwify/Hotmart)</td>
+          <td>R$ 97–297/mês</td>
+          <td>Fixo</td>
+          <td>+ % sobre transações (~9,9%)</td>
+        </tr>
+        <tr>
+          <td>Zoom/Meet para ao vivo</td>
+          <td>R$ 0–150/mês</td>
+          <td>Fixo</td>
+          <td>Google Meet gratuito no início</td>
+        </tr>
+        <tr>
+          <td>Tráfego pago (Meta Ads)</td>
+          <td>R$ 500–2.000/mês</td>
+          <td>Variável</td>
+          <td>Crescer conforme conversão validada</td>
+        </tr>
+        <tr>
+          <td>Identidade visual / setup</td>
+          <td>R$ 500–2.000</td>
+          <td>One-time</td>
+          <td>Canva Pro + freelancer</td>
+        </tr>
+        <tr>
+          <td><strong>Total MVP mensal</strong></td>
+          <td><strong>R$ 3.100–9.500/mês</strong></td>
+          <td>—</td>
+          <td>Estimativa fundamentada</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FINANCEIRO -->
+<section id="financeiro" class="compact">
+  <div class="section-label">07 · Viabilidade Financeira</div>
+  <h2 class="section-title">Os números fazem sentido?</h2>
+  <p class="section-desc">Estimativas fundamentadas com base em benchmarks de assinaturas fitness digitais, pilates online e mercado de aquisição digital no Brasil. Identificadas como estimativas.</p>
+
+  <div class="financial-highlight">
+    <div style="font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.5; margin-bottom: 1rem;">Métricas-chave estimadas</div>
+    <div class="fh-grid">
+      <div class="fh-item">
+        <span class="fh-num">R$127</span>
+        <div class="fh-label">Ticket médio mensal recomendado</div>
+      </div>
+      <div class="fh-item">
+        <span class="fh-num">~43</span>
+        <div class="fh-label">Assinantes para break-even</div>
+      </div>
+      <div class="fh-item">
+        <span class="fh-num">R$1.524</span>
+        <div class="fh-label">LTV estimado por aluno (12 meses)</div>
+      </div>
+      <div class="fh-item">
+        <span class="fh-num">R$80–150</span>
+        <div class="fh-label">CAC estimado via tráfego pago</div>
+      </div>
+      <div class="fh-item">
+        <span class="fh-num">6–19:1</span>
+        <div class="fh-label">Razão LTV:CAC (benchmark mín: 3:1)</div>
+      </div>
+      <div class="fh-item">
+        <span class="fh-num">1–2 meses</span>
+        <div class="fh-label">Payback do CAC</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scenarios-grid mb-2">
+    <div class="scenario-card conservador">
+      <div class="sc-tag">Cenário Conservador</div>
+      <div class="sc-num">R$<span>6.350</span></div>
+      <div class="sc-sub">Faturamento no mês 6</div>
+      <div class="sc-row"><span>Assinantes ativos</span><span>50</span></div>
+      <div class="sc-row"><span>Custos totais</span><span>R$ 5.500</span></div>
+      <div class="sc-row"><span>Lucro/mês</span><span style="color: var(--sage-dark); font-weight: 700;">R$ 850</span></div>
+      <div class="sc-row"><span>Margem</span><span>~13%</span></div>
+    </div>
+    <div class="scenario-card realista">
+      <div class="sc-tag">⭐ Cenário Realista</div>
+      <div class="sc-num"><small>R$</small>19.050</div>
+      <div class="sc-sub">Faturamento no mês 6</div>
+      <div class="sc-row"><span>Assinantes ativos</span><span>150</span></div>
+      <div class="sc-row"><span>Custos totais</span><span>R$ 8.000</span></div>
+      <div class="sc-row"><span>Lucro/mês</span><span style="font-weight: 700;">R$ 11.050</span></div>
+      <div class="sc-row"><span>Margem</span><span>~58%</span></div>
+    </div>
+    <div class="scenario-card otimista">
+      <div class="sc-tag">Cenário Otimista</div>
+      <div class="sc-num"><small>R$</small>44.450</div>
+      <div class="sc-sub">Faturamento no mês 6</div>
+      <div class="sc-row"><span>Assinantes ativos</span><span>350</span></div>
+      <div class="sc-row"><span>Custos totais</span><span>R$ 14.000</span></div>
+      <div class="sc-row"><span>Lucro/mês</span><span style="color: var(--terracotta-light); font-weight: 700;">R$ 30.450</span></div>
+      <div class="sc-row"><span>Margem</span><span>~68%</span></div>
+    </div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Crescimento de assinantes por cenário (0–6 meses)</div>
+    <canvas id="growthChart" height="140"></canvas>
+  </div>
+
+  <div style="background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); border-radius: 10px; padding: 1rem 1.5rem; font-size: 0.82rem; color: var(--mid); font-weight: 300;">
+    ⚠️ <strong style="color: var(--charcoal);">Aviso de metodologia:</strong> Todas as estimativas financeiras acima são projeções fundamentadas com base em benchmarks de mercado. Não representam garantia de resultado. Devem ser validadas com dados reais após lançamento do MVP.
+  </div>
+</section>
+
+<!-- SWOT -->
+<section id="swot" class="two-tone-bg compact">
+  <div class="section-label">08 · Matriz SWOT</div>
+  <h2 class="section-title">Visão 360° do negócio</h2>
+  <p class="section-desc">Análise estratégica dos fatores internos e externos que determinam o sucesso ou fracasso do projeto.</p>
+
+  <div class="swot-grid">
+    <div class="swot-cell s">
+      <h4>Forças (Strengths)</h4>
+      <ul>
+        <li>Aulas ao vivo — diferencial real e escasso no mercado</li>
+        <li>Comunidade WhatsApp gera retenção orgânica</li>
+        <li>Baixo custo operacional no MVP</li>
+        <li>Modelo de assinatura = receita previsível</li>
+        <li>Alta fidelidade da clientela de pilates (70%+ após 1 ano)</li>
+        <li>Escalabilidade de turmas sem custo marginal alto</li>
+      </ul>
+    </div>
+    <div class="swot-cell w">
+      <h4>Fraquezas (Weaknesses)</h4>
+      <ul>
+        <li>Oferta genérica sem nicho definido</li>
+        <li>E-book como bônus — baixa percepção de valor</li>
+        <li>Sem audiência prévia = CAC mais alto no início</li>
+        <li>Instrutor é o gargalo de escalabilidade</li>
+        <li>Biblioteca de gravações pequena inicialmente</li>
+        <li>Dependência de plataforma terceira (Hotmart/Kiwify)</li>
+      </ul>
+    </div>
+    <div class="swot-cell o">
+      <h4>Oportunidades (Opportunities)</h4>
+      <ul>
+        <li>Pilates cresceu 277,6% em check-ins (2019–2024)</li>
+        <li>Mercado digital fitness cresce 14%/ano até 2030</li>
+        <li>Baixa digitalização — gap enorme a preencher</li>
+        <li>Interior do Brasil sem acesso a estúdios de qualidade</li>
+        <li>Parcerias com fisioterapeutas como canal B2B2C</li>
+        <li>Envelhecimento da população aumenta demanda preventiva</li>
+      </ul>
+    </div>
+    <div class="swot-cell t">
+      <h4>Ameaças (Threats)</h4>
+      <ul>
+        <li>YouTube gratuito — barreira de conversão constante</li>
+        <li>Concorrência crescente de instrutores via Instagram</li>
+        <li>Big players (WellHub, SmartFit) entrando no digital</li>
+        <li>Sazonalidade (férias, início de ano)</li>
+        <li>Churn alto se experiência ao vivo decepcionar</li>
+        <li>Dependência de um único instrutor criador</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RISCOS -->
+<section id="riscos" class="compact">
+  <div class="section-label">09 · Riscos</div>
+  <h2 class="section-title">O que pode dar errado?</h2>
+  <p class="section-desc">Análise honesta dos riscos com probabilidade, impacto e mitigação recomendada.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Risco</th>
+          <th>Probabilidade</th>
+          <th>Impacto</th>
+          <th>Mitigação recomendada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Oferta genérica sem diferenciação</strong></td>
+          <td><span class="risk-badge alto">Alta</span></td>
+          <td><span class="risk-badge alto">Alto</span></td>
+          <td>Definir nicho específico antes de qualquer anúncio</td>
+        </tr>
+        <tr>
+          <td><strong>Churn alto por falta de resultado percebido</strong></td>
+          <td><span class="risk-badge medio">Média</span></td>
+          <td><span class="risk-badge alto">Alto</span></td>
+          <td>Onboarding estruturado + checkpoint de 30 dias</td>
+        </tr>
+        <tr>
+          <td><strong>Dependência de um único instrutor</strong></td>
+          <td><span class="risk-badge alto">Alta</span></td>
+          <td><span class="risk-badge medio">Médio</span></td>
+          <td>Documentar processos, planejar 2ª instrutora no mês 4</td>
+        </tr>
+        <tr>
+          <td><strong>UX ruim na plataforma</strong></td>
+          <td><span class="risk-badge medio">Média</span></td>
+          <td><span class="risk-badge medio">Médio</span></td>
+          <td>Testar com 20 usuários beta antes de lançar</td>
+        </tr>
+        <tr>
+          <td><strong>CAC alto sem nicho definido</strong></td>
+          <td><span class="risk-badge alto">Alta</span></td>
+          <td><span class="risk-badge medio">Médio</span></td>
+          <td>Não investir em tráfego pago antes de validar copy</td>
+        </tr>
+        <tr>
+          <td><strong>Sazonalidade (janeiro, julho)</strong></td>
+          <td><span class="risk-badge medio">Média</span></td>
+          <td><span class="risk-badge baixo">Baixo</span></td>
+          <td>Desafios temáticos, campanhas de retenção antecipadas</td>
+        </tr>
+        <tr>
+          <td><strong>Big player entra no segmento</strong></td>
+          <td><span class="risk-badge baixo">Baixa</span></td>
+          <td><span class="risk-badge medio">Médio</span></td>
+          <td>Nicho + comunidade são barreiras que grandes players não constroem rápido</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- VALIDAR -->
+<section id="validar" class="dark-section compact">
+  <div class="section-label">10 · O que validar antes de investir</div>
+  <h2 class="section-title">Hipóteses críticas<br>a testar no MVP</h2>
+  <p class="section-desc">Essas perguntas precisam de resposta com dados reais — não com suposições — antes de escalar o investimento.</p>
+
+  <div class="validate-grid">
+    <div class="validate-item" style="background: rgba(255,255,255,0.07); border-color: rgba(201,168,76,0.4);">
+      <div class="vi-tag">Conversão</div>
+      <p>O público-alvo compra assinatura online sem ter experimentado ao vivo antes? → Testar com trial gratuito de 7 dias</p>
+    </div>
+    <div class="validate-item" style="background: rgba(255,255,255,0.07); border-color: rgba(201,168,76,0.4);">
+      <div class="vi-tag">Horário</div>
+      <p>Qual horário de aula ao vivo tem maior adesão real? → Pesquisa com lista de espera antes de abrir vendas</p>
+    </div>
+    <div class="validate-item" style="background: rgba(255,255,255,0.07); border-color: rgba(201,168,76,0.4);">
+      <div class="vi-tag">Nicho</div>
+      <p>Qual segmento específico tem menor CAC e maior LTV? → Teste A/B de anúncios com 2 nichos diferentes</p>
+    </div>
+    <div class="validate-item" style="background: rgba(255,255,255,0.07); border-color: rgba(201,168,76,0.4);">
+      <div class="vi-tag">Comunidade</div>
+      <p>O WhatsApp retém alunos ou vira ruído? → Monitorar NPS e churn no primeiro mês com grupo beta</p>
+    </div>
+    <div class="validate-item" style="background: rgba(255,255,255,0.07); border-color: rgba(201,168,76,0.4);">
+      <div class="vi-tag">Precificação</div>
+      <p>R$ 127/mês é aceito sem resistência? → Testar anchoring com plano mais caro apresentado primeiro</p>
+    </div>
+    <div class="validate-item" style="background: rgba(255,255,255,0.07); border-color: rgba(201,168,76,0.4);">
+      <div class="vi-tag">Resultado</div>
+      <p>Alunos percebem resultado em 30 dias? → Check-in semanal + depoimento no fim do 1º mês</p>
+    </div>
+  </div>
+</section>
+
+<!-- DECISÃO -->
+<section id="decisao" class="compact">
+  <div class="section-label">11 · Decisão Recomendada</div>
+  <h2 class="section-title">O que fazer agora?</h2>
+
+  <div class="decision-box mb-2">
+    <div class="decision-label">Recomendação estratégica</div>
+    <h2>Seguir com ajustes.<br>Validar MVP antes de escalar.</h2>
+    <p>A ideia é viável. O mercado sustenta. A estrutura financeira é favorável. Mas a oferta atual é genérica demais para competir sem um nicho claro. O risco de investir pesado agora é gastar em tráfego pago numa mensagem que não converte. O custo de validação é baixo. O aprendizado é alto. A decisão correta é lançar um MVP com nicho definido, testar por 60–90 dias e escalar apenas com dados reais na mão.</p>
+    <div class="decision-steps">
+      <div class="decision-step">
+        <div class="ds-num">01</div>
+        <p>Definir nicho primário e posicionamento antes de qualquer anúncio</p>
+      </div>
+      <div class="decision-step">
+        <div class="ds-num">02</div>
+        <p>Construir grupo beta de 20–50 pessoas para validar produto sem investimento pesado</p>
+      </div>
+      <div class="decision-step">
+        <div class="ds-num">03</div>
+        <p>Substituir e-book por bônus com percepção de valor real (avaliação, plano ou trial)</p>
+      </div>
+      <div class="decision-step">
+        <div class="ds-num">04</div>
+        <p>Só escalar tráfego pago após validar: conversão, churn e NPS com dados reais</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRÓXIMOS PASSOS -->
+<section id="passos" class="two-tone-bg compact">
+  <div class="section-label">12 · Próximos Passos</div>
+  <h2 class="section-title">Roadmap de 6 meses</h2>
+  <p class="section-desc">Da validação à escala — com marcos claros e decisões baseadas em dados.</p>
+
+  <div class="two-col">
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="ti-phase">Semana 1–2 · Estratégia</div>
+        <h4>Definição de nicho e posicionamento</h4>
+        <p>Escolher o nicho primário, criar persona detalhada, definir nome, preço e proposta de valor. Nenhum anúncio antes disso.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="ti-phase">Semana 3–4 · Setup</div>
+        <h4>Página de captura + identidade mínima</h4>
+        <p>Landing page simples com lista de espera. Identidade visual básica. Plataforma de membros configurada.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="ti-phase">Mês 2 · Beta</div>
+        <h4>Grupo beta com 20–50 pessoas</h4>
+        <p>Recrutamento orgânico (Instagram, indicação). Primeira rodada de aulas ao vivo. Coleta intensa de feedback.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="ti-phase">Mês 3 · Ajustes</div>
+        <h4>Produto refinado com dados reais</h4>
+        <p>Ajustes de oferta, horários, onboarding. Primeiros depoimentos e provas sociais gerados.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="ti-phase">Mês 4 · Escala</div>
+        <h4>Lançamento com tráfego pago</h4>
+        <p>Meta de 50 assinantes pagantes. CAC validado. Início do ciclo de crescimento sustentável.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="ti-phase">Mês 6 · Decisão</div>
+        <h4>Avaliação de investimento maior</h4>
+        <p>Com churn, LTV e CAC reais na mão — decisão de escalar com aporte, contratar 2ª instrutora ou expandir nicho.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="chart-wrap">
+        <div class="chart-title">Metas de assinantes por etapa</div>
+        <canvas id="milestonesChart" height="220"></canvas>
+      </div>
+
+      <div style="background: var(--warm-white); border: 1px solid var(--divider); border-radius: 12px; padding: 1.75rem;">
+        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 1rem;">✓ Métricas de sucesso do MVP</h4>
+        <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; padding: 0.5rem 0; border-bottom: 1px solid var(--divider);">
+            <span style="color: var(--mid); font-weight: 300;">Conversão trial → assinatura</span>
+            <span style="font-weight: 600; color: var(--sage-dark);">&gt; 30%</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; padding: 0.5rem 0; border-bottom: 1px solid var(--divider);">
+            <span style="color: var(--mid); font-weight: 300;">Churn mensal</span>
+            <span style="font-weight: 600; color: var(--sage-dark);">&lt; 10%</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; padding: 0.5rem 0; border-bottom: 1px solid var(--divider);">
+            <span style="color: var(--mid); font-weight: 300;">NPS (Net Promoter Score)</span>
+            <span style="font-weight: 600; color: var(--sage-dark);">&gt; 50</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; padding: 0.5rem 0; border-bottom: 1px solid var(--divider);">
+            <span style="color: var(--mid); font-weight: 300;">CAC via tráfego pago</span>
+            <span style="font-weight: 600; color: var(--sage-dark);">&lt; R$ 200</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; padding: 0.5rem 0;">
+            <span style="color: var(--mid); font-weight: 300;">LTV:CAC</span>
+            <span style="font-weight: 600; color: var(--sage-dark);">&gt; 3:1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FONTES -->
+<section id="fontes" class="compact" style="background: var(--charcoal); color: white; min-height: auto;">
+  <div class="section-label" style="color: rgba(122,158,126,0.8);">13 · Referências e Fontes</div>
+  <h2 class="section-title" style="color: white; margin-bottom: 2rem;">Base de dados desta análise</h2>
+
+  <div class="sources-list">
+    <div class="source-item" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);">
+      <strong style="color: rgba(255,255,255,0.9);">Wellhub (ex-Gympass), 2025</strong><br>Pilates: 2ª atividade mais praticada no Brasil; crescimento de 277,6% em check-ins (2019–2024)
+    </div>
+    <div class="source-item" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);">
+      <strong style="color: rgba(255,255,255,0.9);">Credence Research / Fitness Brasil, 2025</strong><br>Mercado fitness brasileiro: R$ 12 bilhões em 2024, crescimento 9,5%/ano até 2030
+    </div>
+    <div class="source-item" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);">
+      <strong style="color: rgba(255,255,255,0.9);">Wellhub, 2025 (via Fecomércio SP)</strong><br>Apps digitais fitness: US$ 10,6 bilhões em 2024; CAGR 14% até 2030
+    </div>
+    <div class="source-item" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);">
+      <strong style="color: rgba(255,255,255,0.9);">Balanced Body / Metalife, 2025</strong><br>77% das aulas de pilates em expansão; 67% com vagas esgotadas; 60 mil estúdios previstos em 2025
+    </div>
+    <div class="source-item" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);">
+      <strong style="color: rgba(255,255,255,0.9);">Future Marketing Insights (via Negócio Pilates, 2025)</strong><br>Mercado global pilates: CAGR 7,6% (2018–2022); projeção US$ 409bi até 2032
+    </div>
+    <div class="source-item" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);">
+      <strong style="color: rgba(255,255,255,0.9);">Negócio Pilates, 2025</strong><br>Alta fidelidade do pilates: 70%+ praticantes continuam após 1 ano
+    </div>
+    <div class="source-item" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);">
+      <strong style="color: rgba(255,255,255,0.9);">Wellhub / Fitness Brasil, 2025</strong><br>Penetração fitness Brasil: ~7% vs. EUA 25%; Brasil 2º maior mercado em unidades
+    </div>
+    <div class="source-item" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);">
+      <strong style="color: rgba(255,255,255,0.9);">OENE, 2024</strong><br>Preços pilates online Brasil: assinatura gravada R$50–200/mês; aula ao vivo R$40–100/sessão
+    </div>
+    <div class="source-item" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);">
+      <strong style="color: rgba(255,255,255,0.9);">Metalife Pilates, 2024</strong><br>Pilates: público 84,48% feminino; margem de lucro estúdio até 60%; mais buscado no Gympass/BR
+    </div>
+    <div class="source-item" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);">
+      <strong style="color: rgba(255,255,255,0.9);">Gran Faculdade / RD Station, 2025</strong><br>Benchmark LTV:CAC mínimo 3:1 para modelos de assinatura digital
+    </div>
+    <div class="source-item" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);">
+      <strong style="color: rgba(255,255,255,0.9);">Confef / IBGE / Datafolha, 2024–2025</strong><br>59.891 empresas ativas em atividades físicas; 50% brasileiros praticam atividade regular
+    </div>
+    <div class="source-item" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);">
+      <strong style="color: rgba(255,255,255,0.9);">Estimativas fundamentadas (metodologia)</strong><br>CAC, churn, LTV, break-even: baseados em benchmarks setoriais publicados; identificados como estimativas ao longo do documento
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Análise de Viabilidade · Plataforma de Pilates Digital · <em>Abril 2026</em></p>
+  <p style="margin-top: 0.5rem;">Elaborada com base em dados públicos de mercado. As estimativas financeiras são projeções fundamentadas — não garantia de resultado.</p>
+</footer>
+
+<script>
+  // CHART 1: Pilates growth
+  const ctx1 = document.getElementById('pilatesGrowthChart');
+  if (ctx1) {
+    new Chart(ctx1, {
+      type: 'line',
+      data: {
+        labels: ['2019', '2020', '2021', '2022', '2023', '2024'],
+        datasets: [{
+          label: 'Check-ins relativos (base 100)',
+          data: [100, 85, 140, 210, 310, 377],
+          borderColor: '#7A9E7E',
+          backgroundColor: 'rgba(122,158,126,0.12)',
+          borderWidth: 2.5,
+          pointBackgroundColor: '#7A9E7E',
+          pointRadius: 4,
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => `Índice: ${ctx.parsed.y}`
+            }
+          }
+        },
+        scales: {
+          y: {
+            grid: { color: 'rgba(255,255,255,0.07)' },
+            ticks: { color: 'rgba(255,255,255,0.4)', font: { size: 10 } }
+          },
+          x: {
+            grid: { color: 'rgba(255,255,255,0.07)' },
+            ticks: { color: 'rgba(255,255,255,0.4)', font: { size: 10 } }
+          }
+        }
+      }
+    });
+  }
+
+  // CHART 2: Penetration
+  const ctx2 = document.getElementById('penetrationChart');
+  if (ctx2) {
+    new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels: ['Brasil', 'Europa', 'EUA'],
+        datasets: [{
+          label: 'Penetração (%)',
+          data: [7, 15, 25],
+          backgroundColor: ['#7A9E7E', '#C9A84C', '#C4704F'],
+          borderRadius: 6,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => `${ctx.parsed.y}% da população`
+            }
+          }
+        },
+        scales: {
+          y: {
+            max: 30,
+            grid: { color: 'rgba(255,255,255,0.07)' },
+            ticks: { color: 'rgba(255,255,255,0.4)', font: { size: 10 }, callback: v => v + '%' }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: 'rgba(255,255,255,0.4)', font: { size: 10 } }
+          }
+        }
+      }
+    });
+  }
+
+  // CHART 3: Growth scenarios
+  const ctx3 = document.getElementById('growthChart');
+  if (ctx3) {
+    const labels = ['Mês 1', 'Mês 2', 'Mês 3', 'Mês 4', 'Mês 5', 'Mês 6'];
+    new Chart(ctx3, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Conservador',
+            data: [10, 18, 28, 36, 43, 50],
+            borderColor: '#9A9A9A',
+            backgroundColor: 'rgba(154,154,154,0.06)',
+            borderWidth: 2,
+            borderDash: [5,5],
+            fill: false,
+            tension: 0.3,
+            pointRadius: 3
+          },
+          {
+            label: 'Realista',
+            data: [15, 35, 65, 100, 130, 150],
+            borderColor: '#7A9E7E',
+            backgroundColor: 'rgba(122,158,126,0.1)',
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.3,
+            pointRadius: 4,
+            pointBackgroundColor: '#7A9E7E'
+          },
+          {
+            label: 'Otimista',
+            data: [25, 70, 140, 220, 290, 350],
+            borderColor: '#C4704F',
+            backgroundColor: 'rgba(196,112,79,0.06)',
+            borderWidth: 2,
+            fill: false,
+            tension: 0.3,
+            pointRadius: 3,
+            pointBackgroundColor: '#C4704F'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'bottom',
+            labels: {
+              color: '#5A5A5A',
+              font: { size: 11 },
+              boxWidth: 12,
+              padding: 16
+            }
+          }
+        },
+        scales: {
+          y: {
+            grid: { color: 'rgba(0,0,0,0.05)' },
+            ticks: { color: '#9A9A9A', font: { size: 10 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#9A9A9A', font: { size: 10 } }
+          }
+        }
+      }
+    });
+  }
+
+  // CHART 4: Milestones
+  const ctx4 = document.getElementById('milestonesChart');
+  if (ctx4) {
+    new Chart(ctx4, {
+      type: 'bar',
+      data: {
+        labels: ['Beta\n(Mês 2)', 'MVP\n(Mês 3)', 'Lançamento\n(Mês 4)', 'Crescimento\n(Mês 6)'],
+        datasets: [{
+          label: 'Meta de assinantes',
+          data: [20, 30, 50, 150],
+          backgroundColor: ['#C9A84C', '#7A9E7E', '#4F7156', '#2C2C2C'],
+          borderRadius: 8,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            grid: { color: 'rgba(0,0,0,0.05)' },
+            ticks: { color: '#9A9A9A', font: { size: 10 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#9A9A9A', font: { size: 10 } }
+          }
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>
